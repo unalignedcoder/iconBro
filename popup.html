@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>IconBro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="icons/32.png" width="20" height="20" alt="">
+    <h1 data-i18n="extName"></h1>
+  </header>
+
+  <p id="summary" class="summary"></p>
+
+  <div id="progress" class="progress" hidden>
+    <div class="bar"><div id="progressFill" class="fill"></div></div>
+    <p id="progressText" class="muted"></p>
+  </div>
+
+  <div id="runActions" class="actions" hidden>
+    <button id="pauseBtn" type="button" data-i18n="btnPause"></button>
+    <button id="resumeBtn" type="button" data-i18n="btnResume"></button>
+    <button id="stopBtn" type="button" data-i18n="btnStop"></button>
+  </div>
+
+  <div class="actions">
+    <button id="scanBtn" type="button" data-i18n="btnScan"></button>
+    <button id="openBtn" type="button" class="primary" data-i18n="btnReviewFix"></button>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

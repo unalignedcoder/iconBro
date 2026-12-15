@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IconBro</title>
+  <link rel="icon" href="icons/32.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/48.png" width="28" height="28" alt="">
+      <h1 data-i18n="extName"></h1>
+    </div>
+    <div class="controls">
+      <button id="retryBtn" type="button" hidden></button>
+      <button id="pauseBtn" type="button" data-i18n="btnPause" hidden></button>
+      <button id="resumeBtn" type="button" class="primary" data-i18n="btnResume" hidden></button>
+      <button id="stopBtn" type="button" data-i18n="btnStop" hidden></button>
+      <button id="fixBtn" type="button" class="primary" data-i18n="btnFix"></button>
+    </div>
+  </header>
+  <p id="fixHint" class="fix-hint muted small"></p>
+
+  <section id="runPanel" class="run-panel" hidden>
+    <div class="run-head">
+      <strong id="runStatus"></strong>
+      <span id="runProgressText"></span>
+      <span id="runElapsed" class="muted"></span>
+      <span id="runEta" class="muted"></span>
+    </div>
+    <div class="bar wide"><div id="runFill" class="fill"></div></div>
+    <p id="runCounts" class="run-counts"></p>
+    <p id="runNote" class="note" hidden></p>
+    <p class="muted small" data-i18n="runHint"></p>
+  </section>
+
+  <section class="summary">
+    <div class="summary-row">
+      <p id="summaryLine"></p>
+      <button id="scanBtn" type="button" class="small-btn" data-i18n="btnRescan"></button>
+      <div id="scanProgress" class="progress" hidden>
+        <div class="bar"><div id="scanFill" class="fill"></div></div>
+        <span id="scanText" class="muted"></span>
+      </div>
+    </div>
+    <details id="skipDetails" class="skip-details" hidden>
+      <summary id="skipSummary"></summary>
+      <ul id="skipList"></ul>
+    </details>
+    <p id="scanMeta" class="muted small"></p>
+  </section>
+
+  <main class="layout">
+    <aside class="folders">
+      <div class="folders-head">
+        <h2 data-i18n="foldersHeading"></h2>
+        <div class="mini-actions">
+          <button id="selAll" type="button" data-i18n="btnSelectAll"></button>
+          <button id="selNone" type="button" data-i18n="btnSelectNone"></button>
+        </div>
+      </div>
+      <ul id="folderList" class="folder-list"></ul>
+    </aside>
+
+    <section class="results">
+      <div class="toolbar">
+        <div id="chips" class="chips" role="tablist"></div>
+        <input id="search" type="search" data-i18n-placeholder="searchPlaceholder">
+      </div>
+      <p id="rowsInfo" class="muted small"></p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="c-icon"></th>
+              <th data-i18n="colTitle"></th>
+              <th data-i18n="colUrl"></th>
+              <th data-i18n="colFolder"></th>
+              <th data-i18n="colStatus"></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p id="empty" class="empty" hidden></p>
+      </div>
+      <button id="moreBtn" type="button" class="more" hidden></button>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
